@@ -1,0 +1,35 @@
+openapi: 3.1.0
+info:
+  title: BrightPath Service Operations API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      responses:
+        '200':
+          description: Service health
+  /v1/requests:
+    post:
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 8 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [customerId, siteId, summary]
+              properties:
+                customerId: { type: string }
+                siteId: { type: string }
+                assetId: { type: string }
+                summary: { type: string, minLength: 5 }
+                priority: { type: string, enum: [LOW, NORMAL, HIGH, URGENT] }
+      responses:
+        '201': { description: Created }
+        '400': { description: Invalid input }
+        '409': { description: Idempotency mismatch, x-error-code: IDEMPOTENCY_MISMATCH }

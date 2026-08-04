@@ -1,0 +1,62 @@
+name: brightpath-integrated-ecosystem
+
+services:
+  api:
+    build: ../../services/api
+    environment:
+      DATABASE_URL: postgresql://brightpath:${POSTGRES_PASSWORD}@database:5432/brightpath
+    depends_on:
+      database:
+        condition: service_healthy
+    networks: [application, telemetry]
+
+  ai:
+    build: ../../services/ai
+    networks: [application, telemetry]
+
+  database:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: brightpath
+      POSTGRES_USER: brightpath
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brightpath -d brightpath"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [application]
+
+  prometheus:
+    image: prom/prometheus:v3.13.1
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks: [telemetry]
+
+  grafana:
+    image: grafana/grafana:13.1.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD}
+    volumes:
+      - ./grafana:/etc/grafana/provisioning:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [telemetry]
+
+  otel:
+    image: otel/opentelemetry-collector-contrib:0.157.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./otel/collector.yaml:/etc/otelcol/config.yaml:ro
+    networks: [telemetry]
+
+networks:
+  application:
+    internal: true
+  telemetry:
+    internal: true
+
+volumes:
+  postgres_data:

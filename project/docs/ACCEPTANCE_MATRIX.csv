@@ -1,0 +1,11 @@
+requirement_id,requirement,evidence,status,owner
+FR-001,Customer creates a service request,Web journey plus API contract,PLANNED,Product
+FR-002,Customer tracks owned requests,Object-level access test,PLANNED,Backend
+FR-003,Technician views assigned jobs,Mobile journey plus policy test,PLANNED,Mobile
+FR-004,Technician queues offline completion evidence,Duplicate-safe sync test,PLANNED,Mobile
+FR-005,Staff triages and assigns requests,Desktop journey plus audit event,PLANNED,Desktop
+BI-001,Manager reviews backlog and SLA risk,SQL/Python/BI reconciliation,PLANNED,Analytics
+AI-001,Assistant answers approved FAQ with citations,Evaluation suite,PLANNED,AI
+SEC-001,Cross-customer access is denied,Security test,PLANNED,Security
+OPS-001,Failed deployment rolls back,Incident drill,PLANNED,DevOps
+OPS-002,Database backup restores cleanly,Restore record,PLANNED,DevOps

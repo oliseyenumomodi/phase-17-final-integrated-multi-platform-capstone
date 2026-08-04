@@ -1,0 +1,36 @@
+name: Final Capstone Protected Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_digest:
+        required: true
+        type: string
+        description: Approved immutable ecosystem release digest
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: brightpath-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate digest
+        env:
+          DIGEST: ${{ inputs.image_digest }}
+        run: |
+          case "$DIGEST" in
+            sha256:*) ;;
+            *) exit 2 ;;
+          esac
+      - name: Obtain short-lived deployment identity
+        run: echo "Use the approved cloud-provider OIDC action."
+      - name: Deploy and verify
+        run: ./scripts/deploy.sh "${{ inputs.image_digest }}"

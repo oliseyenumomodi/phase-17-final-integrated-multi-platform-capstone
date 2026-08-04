@@ -1,0 +1,20 @@
+[
+  {
+    "requestId": "REQ-1001",
+    "customerId": "CUSTOMER-001",
+    "siteId": "SITE-001",
+    "summary": "Air conditioner is not cooling",
+    "priority": "HIGH",
+    "status": "ASSIGNED",
+    "assignedTechnicianId": "TECH-001"
+  },
+  {
+    "requestId": "REQ-1002",
+    "customerId": "CUSTOMER-002",
+    "siteId": "SITE-002",
+    "summary": "Loading-bay light is faulty",
+    "priority": "NORMAL",
+    "status": "ACCEPTED",
+    "assignedTechnicianId": "TECH-002"
+  }
+]
