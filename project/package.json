@@ -1,0 +1,16 @@
+{
+  "name": "brightpath-integrated-ecosystem",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "test:domain": "node --test tests/domain.test.mjs",
+    "test:contracts": "node --test tests/contracts.test.mjs",
+    "test:all": "node --test tests/*.test.mjs",
+    "check:typescript": "node scripts/check-typescript.cjs"
+  }
+}
